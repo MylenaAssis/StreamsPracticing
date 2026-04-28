@@ -2,6 +2,8 @@ package br.com.mylena.streamspracticing;
 
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.lang.reflect.Array;
+import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
@@ -29,11 +31,11 @@ public class StreamsPracticingApplication {
 
     }
 
-    static void listarMulheres() {
-        Pessoa.listar().stream()
+    static List<String> listarMulheres() {
+        return Pessoa.listar().stream()
                 .filter(pessoa -> pessoa.getSexo().equals("F"))
                 .map(Pessoa::getNome)
-                .forEach(System.out::println);
+                .toList();
     }
 
 }
